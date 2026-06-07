@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frameit — Luxury Photo Studio</title>
+    <meta name="description" content="A bespoke visual sanctuary where light meets shadow, crafted for those who appreciate the extraordinary.">
+    
+    <!-- Google Fonts Connection -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- DM Sans for body text & Prata/Cormorant Garamond as luxury fallbacks for headings -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Prata&display=swap" rel="stylesheet">
+    
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- Ambient Glow Lights for Luxury Feel -->
+    <div class="ambient-glow glow-1" aria-hidden="true"></div>
+    <div class="ambient-glow glow-2" aria-hidden="true"></div>
+
+    <div class="studio-container" id="main-container">
+        <header id="site-header" class="site-header">
+            <div class="logo-group" id="logo-group">
+                <div class="logo-mark" id="logo-mark" aria-hidden="true"></div>
+                <span class="brand-name">Frameit</span>
+            </div>
+        </header>
+        
+        <main id="site-content">
+            <div class="studio-layout">
+                <!-- Left Column: Controller -->
+                <aside class="controller-column" id="controller-panel">
+                    <h2>Frame Customizer</h2>
+                    
+                    <div class="control-group">
+                        <label for="photo-upload">Upload Photograph</label>
+                        <div class="luxury-upload-zone" id="upload-zone">
+                            <input type="file" id="photo-upload" accept="image/*" class="file-input">
+                            <div class="upload-content">
+                                <svg class="upload-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 16V8M12 8L9 11M12 8L15 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M3 15V16C3 18.2091 4.79086 20 7 20H17C19.2091 20 21 18.2091 21 16V15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                                <span class="upload-text">Import Photograph</span>
+                                <span class="upload-hint">Drag & drop or click to browse</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label>Choose Frame</label>
+                        <div class="frame-material-selector">
+                            <button type="button" class="frame-card active" data-style="classic">
+                                <div class="frame-swatch style-classic"></div>
+                                <span class="frame-label">Obsidian Black</span>
+                            </button>
+                            <button type="button" class="frame-card" data-style="bronze">
+                                <div class="frame-swatch style-bronze"></div>
+                                <span class="frame-label">Gilded Bronze</span>
+                            </button>
+                            <button type="button" class="frame-card" data-style="minimal">
+                                <div class="frame-swatch style-minimal"></div>
+                                <span class="frame-label">Warm Oak</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="border-width">Frame Border <span class="value-display" id="border-width-val">24px</span></label>
+                        <input type="range" min="8" max="48" value="24" class="custom-slider" id="border-width">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="matte-width">Matte Board <span class="value-display" id="matte-width-val">32px</span></label>
+                        <input type="range" min="0" max="64" value="32" class="custom-slider" id="matte-width">
+                    </div>
+
+                    <div class="control-separator"></div>
+                    
+                    <div class="adjustment-section">
+                        <h3>Image Adjustments</h3>
+                        
+                        <div class="control-group">
+                            <label for="image-zoom">Zoom <span class="value-display" id="image-zoom-val">1.00x</span></label>
+                            <input type="range" min="1" max="2" step="0.01" value="1" class="custom-slider" id="image-zoom">
+                        </div>
+
+                        <div class="control-group">
+                            <label for="image-opacity">Opacity <span class="value-display" id="image-opacity-val">90%</span></label>
+                            <input type="range" min="10" max="100" step="1" value="90" class="custom-slider" id="image-opacity">
+                        </div>
+
+                        <div class="control-group">
+                            <label>Gallery Presets</label>
+                            <div class="filter-presets">
+                                <button type="button" class="preset-btn active" data-filter="monochrome">Noir</button>
+                                <button type="button" class="preset-btn" data-filter="warm">Warm</button>
+                                <button type="button" class="preset-btn" data-filter="natural">Natural</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="control-separator"></div>
+
+                    <!-- Canvas Interaction Instructions -->
+                    <div class="interaction-tips">
+                        <h3>Canvas Interaction</h3>
+                        <ul>
+                            <li>
+                                <span class="tip-icon">✦</span>
+                                <span class="tip-text">Scroll over canvas to zoom in/out</span>
+                            </li>
+                            <li>
+                                <span class="tip-icon">✦</span>
+                                <span class="tip-text">Drag to reposition your photo</span>
+                            </li>
+                            <li>
+                                <span class="tip-icon">✦</span>
+                                <span class="tip-text">Double-click to reset position</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="control-separator"></div>
+
+                    <div class="export-section">
+                        <h3>Export Configuration</h3>
+
+                        <div class="control-group">
+                            <label>Format</label>
+                            <div class="format-selector" id="format-selector">
+                                <button type="button" class="format-btn active" data-format="jpeg">JPEG</button>
+                                <button type="button" class="format-btn" data-format="png">PNG</button>
+                                <button type="button" class="format-btn" data-format="tiff">TIFF</button>
+                            </div>
+                        </div>
+
+                        <div class="control-group" id="quality-control">
+                            <label for="export-quality">Quality <span class="value-display" id="export-quality-val">90%</span></label>
+                            <input type="range" min="60" max="100" value="90" class="custom-slider" id="export-quality">
+                        </div>
+
+                        <div class="export-stats">
+                            <div class="stat-row">
+                                <span class="stat-label">Output Dimensions</span>
+                                <span class="stat-value" id="output-dimensions">2400 × 3000 px</span>
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-label">Estimated Size</span>
+                                <span class="stat-value highlight" id="estimated-size">3.6 MB</span>
+                            </div>
+                        </div>
+
+                        <button type="button" class="luxury-action-btn" id="export-artwork-btn">Export Framed Artwork</button>
+                    </div>
+                </aside>
+
+                <!-- Right Column: Frame Review -->
+                <section class="preview-column" id="frame-preview">
+                    <div class="frame-canvas-wrapper">
+                        <div class="outer-frame" id="preview-frame">
+                            <div class="matte-border">
+                                <div class="inner-photo-container">
+                                    <div class="photo-placeholder"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+        
+        <!-- Elegant Luxury Footer -->
+        <footer id="site-footer" class="site-footer">
+            <p>© 2026 Frameit. Archival Photo & Custom Framing Studio.</p>
+        </footer>
+    </div>
+
+    <!-- Frame Interaction Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const frameCards = document.querySelectorAll('.frame-card');
+            const borderWidthInput = document.getElementById('border-width');
+            const matteWidthInput = document.getElementById('matte-width');
+            const previewFrameElement = document.getElementById('preview-frame');
+
+            // Settle value display nodes
+            const borderWidthVal = document.getElementById('border-width-val');
+            const matteWidthVal = document.getElementById('matte-width-val');
+            const zoomVal = document.getElementById('image-zoom-val');
+            const opacityVal = document.getElementById('image-opacity-val');
+
+            let selectedFrameStyle = 'classic';
+            let imageBaseWidth = 2400; // Default placeholder width
+            let imageBaseHeight = 3000; // Default placeholder height
+            let imageBaseSize = 3800000; // Default placeholder size
+            let selectedFormat = 'jpeg'; // Default export format
+
+            // Keep reference to active image element
+            let activeImageElement = new Image();
+            activeImageElement.crossOrigin = 'Anonymous';
+
+            const applyFrameAdjustments = () => {
+                previewFrameElement.style.setProperty('--border-w', `${borderWidthInput.value}px`);
+                previewFrameElement.style.setProperty('--matte-w', `${matteWidthInput.value}px`);
+                previewFrameElement.setAttribute('data-style', selectedFrameStyle);
+                
+                // Update text outputs
+                borderWidthVal.textContent = `${borderWidthInput.value}px`;
+                matteWidthVal.textContent = `${matteWidthInput.value}px`;
+            };
+
+            frameCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    frameCards.forEach(c => c.classList.remove('active'));
+                    card.classList.add('active');
+                    selectedFrameStyle = card.getAttribute('data-style');
+                    applyFrameAdjustments();
+                    applyImageAdjustments();
+                });
+            });
+
+            borderWidthInput.addEventListener('input', () => {
+                applyFrameAdjustments();
+                applyImageAdjustments();
+            });
+            matteWidthInput.addEventListener('input', () => {
+                applyFrameAdjustments();
+                applyImageAdjustments();
+            });
+
+            // Handle Image Upload
+            const photoUploadInput = document.getElementById('photo-upload');
+            const photoPlaceholder = document.querySelector('.photo-placeholder');
+
+            photoUploadInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (event) => {
+                        photoPlaceholder.style.backgroundImage = `url('${event.target.result}')`;
+                        
+                        // Reset zoom and pan coordinates for new uploads
+                        photoZoom = 1.0;
+                        photoX = 0;
+                        photoY = 0;
+
+                        // Assign a new image element (data URL is local, no crossOrigin needed)
+                        activeImageElement = new Image();
+                        activeImageElement.onload = () => {
+                            imageBaseWidth = activeImageElement.naturalWidth || activeImageElement.width;
+                            imageBaseHeight = activeImageElement.naturalHeight || activeImageElement.height;
+                            imageBaseSize = file.size;
+                            
+                            applyImageAdjustments();
+                            updateExportStats();
+                        };
+                        activeImageElement.src = event.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            // Image Zoom, Translation, and Opacity Adjustments
+            const zoomInput = document.getElementById('image-zoom');
+            const opacityInput = document.getElementById('image-opacity');
+
+            let photoZoom = 1.0;
+            let photoX = 0;
+            let photoY = 0;
+
+            // Filter Presets Selection
+            const presetButtons = document.querySelectorAll('.preset-btn');
+            let currentFilter = 'monochrome'; // 'monochrome', 'warm', 'natural'
+
+            const applyImageAdjustments = () => {
+                photoPlaceholder.style.transform = `translate(${photoX}px, ${photoY}px) scale(${photoZoom})`;
+                photoPlaceholder.style.opacity = opacityInput.value / 100;
+                
+                // Calculate and set aspect ratio dynamically based on original image dimensions and current padding values
+                const imgRatio = imageBaseWidth / imageBaseHeight;
+                const borderVal = parseFloat(borderWidthInput.value) || 0;
+                const matteVal = parseFloat(matteWidthInput.value) || 0;
+                
+                // Use a nominal height of 300px for the photo to compute the proportional outer aspect ratio
+                const photoNominalHeight = 300;
+                const photoNominalWidth = photoNominalHeight * imgRatio;
+                const outerNominalWidth = photoNominalWidth + 2 * (borderVal + matteVal);
+                const outerNominalHeight = photoNominalHeight + 2 * (borderVal + matteVal);
+                const outerRatio = outerNominalWidth / outerNominalHeight;
+                
+                previewFrameElement.style.setProperty('--aspect-ratio', `${outerRatio}`);
+
+                // Update slider state and text outputs
+                zoomInput.value = photoZoom;
+                zoomVal.textContent = `${parseFloat(photoZoom).toFixed(2)}x`;
+                opacityVal.textContent = `${opacityInput.value}%`;
+
+                // Apply dynamic filters based on active preset
+                if (currentFilter === 'monochrome') {
+                    photoPlaceholder.style.filter = `grayscale(1) contrast(1.15) brightness(0.85)`;
+                } else if (currentFilter === 'warm') {
+                    photoPlaceholder.style.filter = `sepia(0.35) contrast(1.05) brightness(0.9) saturate(1.1)`;
+                } else {
+                    photoPlaceholder.style.filter = `none`;
+                }
+            };
+
+            presetButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    presetButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentFilter = btn.getAttribute('data-filter');
+                    applyImageAdjustments();
+                });
+            });
+
+            zoomInput.addEventListener('input', () => {
+                photoZoom = parseFloat(zoomInput.value);
+                applyImageAdjustments();
+            });
+            opacityInput.addEventListener('input', applyImageAdjustments);
+
+            // Canvas Interaction Handlers
+            const innerPhotoContainer = document.querySelector('.inner-photo-container');
+
+            // Scroll to Zoom
+            innerPhotoContainer.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                const zoomSpeed = 0.05;
+                if (e.deltaY < 0) {
+                    photoZoom = Math.min(2.0, photoZoom + zoomSpeed);
+                } else {
+                    photoZoom = Math.max(1.0, photoZoom - zoomSpeed);
+                }
+                applyImageAdjustments();
+            }, { passive: false });
+
+            // Drag to Reposition
+            let isDragging = false;
+            let startX = 0;
+            let startY = 0;
+
+            const startDrag = (clientX, clientY) => {
+                isDragging = true;
+                startX = clientX - photoX;
+                startY = clientY - photoY;
+                innerPhotoContainer.style.cursor = 'grabbing';
+            };
+
+            const moveDrag = (clientX, clientY) => {
+                if (!isDragging) return;
+                photoX = clientX - startX;
+                photoY = clientY - startY;
+                applyImageAdjustments();
+            };
+
+            const stopDrag = () => {
+                isDragging = false;
+                innerPhotoContainer.style.cursor = 'grab';
+            };
+
+            innerPhotoContainer.addEventListener('mousedown', (e) => {
+                startDrag(e.clientX, e.clientY);
+            });
+
+            window.addEventListener('mousemove', (e) => {
+                moveDrag(e.clientX, e.clientY);
+            });
+
+            window.addEventListener('mouseup', stopDrag);
+
+            // Mobile Touch Support
+            innerPhotoContainer.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) {
+                    startDrag(e.touches[0].clientX, e.touches[0].clientY);
+                }
+            }, { passive: true });
+
+            window.addEventListener('touchmove', (e) => {
+                if (e.touches.length === 1) {
+                    moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+                }
+            }, { passive: true });
+
+            window.addEventListener('touchend', stopDrag);
+
+            // Double Click to Reset
+            innerPhotoContainer.addEventListener('dblclick', () => {
+                photoZoom = 1.0;
+                photoX = 0;
+                photoY = 0;
+                applyImageAdjustments();
+            });
+
+            // Export configuration interactive math
+            const formatButtons = document.querySelectorAll('.format-btn');
+            const exportQuality = document.getElementById('export-quality');
+            const exportQualityVal = document.getElementById('export-quality-val');
+            const qualityControl = document.getElementById('quality-control');
+            const outputDimensions = document.getElementById('output-dimensions');
+            const estimatedSizeEl = document.getElementById('estimated-size');
+
+            const updateExportStats = () => {
+                const format = selectedFormat;
+                
+                if (format === 'jpeg') {
+                    qualityControl.style.display = 'flex';
+                    const quality = parseInt(exportQuality.value);
+                    exportQualityVal.textContent = `${quality}%`;
+                    
+                    // Estimate size for JPEG based on quality curve
+                    const jpegFactor = 0.05 + (quality / 100) * (quality / 100) * 0.75;
+                    const finalSize = imageBaseSize * jpegFactor;
+                    estimatedSizeEl.textContent = formatBytes(finalSize);
+                } else if (format === 'png') {
+                    qualityControl.style.display = 'none';
+                    // PNG is lossless compression, larger than JPEG
+                    const finalSize = imageBaseSize * 1.4;
+                    estimatedSizeEl.textContent = formatBytes(finalSize);
+                } else if (format === 'tiff') {
+                    qualityControl.style.display = 'none';
+                    // TIFF uncompressed raw is calculated from width * height * 3 channels
+                    const finalSize = imageBaseWidth * imageBaseHeight * 3;
+                    estimatedSizeEl.textContent = formatBytes(finalSize);
+                }
+
+                outputDimensions.textContent = `${imageBaseWidth} × ${imageBaseHeight} px`;
+            };
+
+            const formatBytes = (bytes) => {
+                if (bytes === 0) return '0 Bytes';
+                const k = 1024;
+                const dm = 1;
+                const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+                const i = Math.floor(Math.log(bytes) / Math.log(k));
+                return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i];
+            };
+
+            formatButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    formatButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    selectedFormat = btn.getAttribute('data-format');
+                    updateExportStats();
+                });
+            });
+
+            exportQuality.addEventListener('input', updateExportStats);
+
+            // Export button trigger logic
+            const exportBtn = document.getElementById('export-artwork-btn');
+            exportBtn.addEventListener('click', () => {
+                exportBtn.textContent = 'Generating...';
+                exportBtn.disabled = true;
+
+                setTimeout(() => {
+                    try {
+                        const visualPhotoWidth = document.querySelector('.inner-photo-container').clientWidth;
+                        const dragScaleFactor = imageBaseWidth / visualPhotoWidth;
+
+                        const borderPx = parseFloat(borderWidthInput.value) * dragScaleFactor;
+                        const mattePx = parseFloat(matteWidthInput.value) * dragScaleFactor;
+
+                        const canvasWidth = imageBaseWidth + 2 * (borderPx + mattePx);
+                        const canvasHeight = imageBaseHeight + 2 * (borderPx + mattePx);
+
+                        const canvas = document.createElement('canvas');
+                        canvas.width = canvasWidth;
+                        canvas.height = canvasHeight;
+                        const ctx = canvas.getContext('2d');
+
+                        // 1. Draw wood frame with beautiful luxury linear gradients
+                        let frameColor;
+                        let frameGradient = ctx.createLinearGradient(0, 0, canvasWidth, canvasHeight);
+                        if (selectedFrameStyle === 'bronze') {
+                            frameGradient.addColorStop(0, '#7c5b49');
+                            frameGradient.addColorStop(1, '#443026');
+                            frameColor = frameGradient;
+                        } else if (selectedFrameStyle === 'minimal') {
+                            frameGradient.addColorStop(0, '#c5a48a');
+                            frameGradient.addColorStop(1, '#8c6a51');
+                            frameColor = frameGradient;
+                        } else { // classic
+                            frameGradient.addColorStop(0, '#1c1816');
+                            frameGradient.addColorStop(1, '#0d0b0a');
+                            frameColor = frameGradient;
+                        }
+
+                        ctx.fillStyle = frameColor;
+                        ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+
+                        // Draw miter joints in canvas corners
+                        ctx.strokeStyle = 'rgba(0, 0, 0, 0.35)';
+                        ctx.lineWidth = Math.max(2, Math.round(canvasWidth * 0.001));
+                        ctx.beginPath();
+                        ctx.moveTo(0, 0); ctx.lineTo(borderPx, borderPx);
+                        ctx.moveTo(canvasWidth, 0); ctx.lineTo(canvasWidth - borderPx, borderPx);
+                        ctx.moveTo(0, canvasHeight); ctx.lineTo(borderPx, canvasHeight - borderPx);
+                        ctx.moveTo(canvasWidth, canvasHeight); ctx.lineTo(canvasWidth - borderPx, canvasHeight - borderPx);
+                        ctx.stroke();
+
+                        // Draw miter outer highlights
+                        if (selectedFrameStyle === 'bronze') {
+                            ctx.strokeStyle = 'rgba(199, 161, 117, 0.4)';
+                            ctx.lineWidth = Math.max(1, Math.round(canvasWidth * 0.001));
+                            ctx.strokeRect(0, 0, canvasWidth, canvasHeight);
+                        } else if (selectedFrameStyle === 'minimal') {
+                            ctx.strokeStyle = 'rgba(0, 0, 0, 0.15)';
+                            ctx.lineWidth = Math.max(1, Math.round(canvasWidth * 0.001));
+                            ctx.strokeRect(0, 0, canvasWidth, canvasHeight);
+                        } else {
+                            ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+                            ctx.lineWidth = Math.max(1, Math.round(canvasWidth * 0.0008));
+                            ctx.strokeRect(0, 0, canvasWidth, canvasHeight);
+                        }
+
+                        // Draw inner frame lip line overlapping the matte card
+                        ctx.strokeStyle = 'rgba(0, 0, 0, 0.55)';
+                        ctx.lineWidth = Math.max(1, Math.round(canvasWidth * 0.0015));
+                        ctx.strokeRect(borderPx, borderPx, canvasWidth - 2 * borderPx, canvasHeight - 2 * borderPx);
+
+                        // 2. Draw Matte board card
+                        ctx.fillStyle = '#f5f2eb';
+                        ctx.fillRect(borderPx, borderPx, canvasWidth - 2 * borderPx, canvasHeight - 2 * borderPx);
+
+                        // Draw bevel inner line around matte card (high-end 45-degree cut)
+                        ctx.strokeStyle = 'rgba(0, 0, 0, 0.06)';
+                        ctx.lineWidth = Math.max(1, Math.round(canvasWidth * 0.0006));
+                        ctx.strokeRect(borderPx, borderPx, canvasWidth - 2 * borderPx, canvasHeight - 2 * borderPx);
+
+                        // 3. Draw photo
+                        ctx.save();
+                        ctx.beginPath();
+                        ctx.rect(borderPx + mattePx, borderPx + mattePx, imageBaseWidth, imageBaseHeight);
+                        ctx.clip();
+
+                        const photoCenterX = borderPx + mattePx + imageBaseWidth / 2;
+                        const photoCenterY = borderPx + mattePx + imageBaseHeight / 2;
+
+                        ctx.translate(photoCenterX, photoCenterY);
+                        ctx.translate(photoX * dragScaleFactor, photoY * dragScaleFactor);
+                        ctx.scale(photoZoom, photoZoom);
+
+                        // Apply filters
+                        if (currentFilter === 'monochrome') {
+                            ctx.filter = 'grayscale(100%) contrast(115%) brightness(85%)';
+                        } else if (currentFilter === 'warm') {
+                            ctx.filter = 'sepia(35%) contrast(105%) brightness(90%) saturate(110%)';
+                        } else {
+                            ctx.filter = 'none';
+                        }
+
+                        // Apply photo opacity
+                        ctx.globalAlpha = parseFloat(opacityInput.value) / 100;
+
+                        ctx.drawImage(activeImageElement, -imageBaseWidth / 2, -imageBaseHeight / 2, imageBaseWidth, imageBaseHeight);
+                        ctx.restore();
+
+                        // Bevel inner shadow around the photo container
+                        ctx.strokeStyle = 'rgba(0, 0, 0, 0.15)';
+                        ctx.lineWidth = Math.max(1, Math.round(canvasWidth * 0.001));
+                        ctx.strokeRect(borderPx + mattePx, borderPx + mattePx, imageBaseWidth, imageBaseHeight);
+
+                        // Draw diagonal glass glare reflection
+                        const glareGradient = ctx.createLinearGradient(
+                            borderPx + mattePx, 
+                            borderPx + mattePx, 
+                            borderPx + mattePx + imageBaseWidth * 0.4, 
+                            borderPx + mattePx + imageBaseHeight * 0.4
+                        );
+                        glareGradient.addColorStop(0, 'rgba(255, 255, 255, 0.08)');
+                        glareGradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                        ctx.fillStyle = glareGradient;
+                        ctx.fillRect(borderPx + mattePx, borderPx + mattePx, imageBaseWidth, imageBaseHeight);
+
+                        // Trigger download
+                        let mimeType = 'image/jpeg';
+                        let fileExtension = 'jpg';
+                        if (selectedFormat === 'png') {
+                            mimeType = 'image/png';
+                            fileExtension = 'png';
+                        } else if (selectedFormat === 'tiff') {
+                            mimeType = 'image/tiff';
+                            fileExtension = 'tiff';
+                        }
+
+                        const quality = selectedFormat === 'jpeg' ? (exportQuality.value / 100) : undefined;
+                        
+                        canvas.toBlob((blob) => {
+                            const url = URL.createObjectURL(blob);
+                            const link = document.createElement('a');
+                            link.download = `framed_artwork_${Date.now()}.${fileExtension}`;
+                            link.href = url;
+                            link.click();
+                            URL.revokeObjectURL(url);
+
+                            // Restore button
+                            exportBtn.textContent = 'Export Framed Artwork';
+                            exportBtn.disabled = false;
+                        }, mimeType, quality);
+
+                    } catch (error) {
+                        console.error('Export failed:', error);
+                        alert('Could not export artwork. Please check if the uploaded image is valid.');
+                        exportBtn.textContent = 'Export Framed Artwork';
+                        exportBtn.disabled = false;
+                    }
+                }, 500);
+            });
+
+            // Set initial state
+            applyFrameAdjustments();
+            applyImageAdjustments();
+            updateExportStats();
+
+            // Load placeholder dimensions to set original aspect ratio
+            activeImageElement.onload = () => {
+                imageBaseWidth = activeImageElement.naturalWidth || activeImageElement.width;
+                imageBaseHeight = activeImageElement.naturalHeight || activeImageElement.height;
+                applyImageAdjustments();
+                updateExportStats();
+            };
+            activeImageElement.src = 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=800&auto=format&fit=crop';
+        });
+    </script>
+</body>
+</html>
